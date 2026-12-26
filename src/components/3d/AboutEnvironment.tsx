@@ -11,7 +11,7 @@ export interface AboutEnvironmentProps {
 
 const ABOUT_Z = -14
 const ABOUT_CAM_Z = -8.2
-const FADE_RANGE = 17.5
+const FADE_RANGE = 11.5
 
 const PLANE_VERTEX = /* glsl */ `
   varying vec2 vUv;

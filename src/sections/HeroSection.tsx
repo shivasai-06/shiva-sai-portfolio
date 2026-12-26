@@ -53,7 +53,9 @@ export function HeroSection({
       const rect = anchorEl.getBoundingClientRect()
       state.heroAnchor = {
         centerX: rect.left + rect.width / 2,
-        centerY: rect.top + window.scrollY + rect.height / 2,
+        // Keep viewport-relative Y so the fixed WebGL centerpiece tracks live
+        // scrolling cleanly on mobile/tablet when the hero exceeds 100dvh.
+        centerY: rect.top + rect.height / 2,
         width: rect.width,
         height: rect.height,
         measured: rect.width > 0 && rect.height > 0,
@@ -62,6 +64,7 @@ export function HeroSection({
 
     measure()
     window.addEventListener('resize', measure, { passive: true })
+    window.addEventListener('scroll', measure, { passive: true })
 
     let observer: ResizeObserver | null = null
     if (typeof ResizeObserver !== 'undefined') {
@@ -71,6 +74,7 @@ export function HeroSection({
 
     return () => {
       window.removeEventListener('resize', measure)
+      window.removeEventListener('scroll', measure)
       observer?.disconnect()
     }
   }, [sceneStateRef])
@@ -172,8 +176,13 @@ export function HeroSection({
       id="home"
       ref={sectionRef}
       aria-label="Introduction"
-      className="relative flex min-h-dvh w-full flex-col justify-between overflow-x-clip bg-transparent pt-24 pb-8 sm:pt-28 sm:pb-10 lg:pt-20"
+      className="relative flex min-h-dvh w-full flex-col justify-between overflow-x-clip bg-transparent pt-20 pb-6 sm:pt-28 sm:pb-10 lg:pt-20"
     >
+      {/* Mobile-only soft readability scrim so green corridor waves never obscure Hero copy */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_92%_54%_at_50%_22%,rgba(3,5,4,0.68)_0%,rgba(3,5,4,0.28)_64%,transparent_100%)] lg:hidden"
+      />
       {/* Atmospheric multi-hue cinematic backdrop (deep #030504 base preserved) */}
       <div
         aria-hidden="true"
@@ -185,10 +194,10 @@ export function HeroSection({
       />
 
       {/* Main two-column hero grid */}
-      <div className="layout-container relative z-10 flex flex-1 items-center py-6 sm:py-10 lg:py-0">
-        <div className="grid w-full grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-8">
-          {/* Left column: copy & actions */}
-          <div className="flex flex-col items-start lg:col-span-7">
+      <div className="layout-container relative z-10 flex flex-1 items-center py-3 sm:py-8 lg:py-0">
+        <div className="grid w-full grid-cols-1 items-center gap-6 sm:gap-10 lg:grid-cols-12 lg:gap-8">
+          {/* Left column: copy & actions (balanced 6/6 on half-screen laptop, 7/5 on 1280px+) */}
+          <div className="flex flex-col items-start lg:col-span-6 xl:col-span-7">
             {/* Headline */}
             <h1 className="font-display text-[clamp(2.2rem,5.4vw,4.75rem)] leading-[1.03] font-semibold tracking-[-0.03em] text-fg">
               {HEADLINE_LINES.map((line) => (
@@ -212,7 +221,7 @@ export function HeroSection({
             <p
               data-hero-reveal
               data-hero-copy
-              className="mt-6 max-w-[34rem] text-[0.975rem] leading-[1.7] font-normal text-fg-muted sm:mt-7 sm:text-[1.0625rem]"
+              className="mt-4 max-w-[34rem] text-[0.925rem] leading-[1.65] font-normal text-fg-muted sm:mt-7 sm:text-[1.0625rem] sm:leading-[1.7]"
             >
               {HERO_CONTENT.description}
             </p>
@@ -221,7 +230,7 @@ export function HeroSection({
             <div
               data-hero-reveal
               data-hero-actions
-              className="mt-8 flex w-full flex-col gap-3.5 sm:mt-9 sm:w-auto sm:flex-row sm:items-center sm:gap-4"
+              className="mt-5 grid w-full grid-cols-2 gap-2.5 sm:mt-9 sm:flex sm:w-auto sm:flex-row sm:items-center sm:gap-4"
             >
               <motion.a
                 href={HERO_CONTENT.primaryCta.href}
@@ -229,12 +238,12 @@ export function HeroSection({
                 whileHover={reducedMotion ? undefined : { y: -2 }}
                 whileTap={reducedMotion ? undefined : { scale: 0.98 }}
                 transition={{ duration: 0.2, ease: 'easeOut' }}
-                className="group inline-flex h-12 items-center justify-center gap-2.5 bg-accent px-6 text-sm font-semibold tracking-[0.02em] text-[#030504] shadow-[0_0_0_rgba(57,255,20,0)] transition-[background-color,box-shadow] duration-300 hover:bg-[#52ff30] hover:shadow-[0_0_28px_rgba(57,255,20,0.34)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="group inline-flex h-11 items-center justify-center gap-1.5 bg-accent px-3 text-[0.8rem] font-semibold tracking-[0.015em] text-[#030504] whitespace-nowrap shadow-[0_0_0_rgba(57,255,20,0)] transition-[background-color,box-shadow] duration-300 hover:bg-[#52ff30] hover:shadow-[0_0_28px_rgba(57,255,20,0.34)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:h-12 sm:gap-2.5 sm:px-6 sm:text-sm sm:tracking-[0.02em]"
               >
                 <span>{HERO_CONTENT.primaryCta.label}</span>
                 <ArrowRight
                   aria-hidden="true"
-                  className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5"
+                  className="h-3.5 w-3.5 shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 sm:h-4 sm:w-4"
                 />
               </motion.a>
 
@@ -244,12 +253,12 @@ export function HeroSection({
                 whileHover={reducedMotion ? undefined : { y: -2 }}
                 whileTap={reducedMotion ? undefined : { scale: 0.98 }}
                 transition={{ duration: 0.2, ease: 'easeOut' }}
-                className="group inline-flex h-12 items-center justify-center gap-2 border border-white/15 bg-white/[0.02] px-6 text-sm font-medium tracking-[0.02em] text-fg backdrop-blur-sm transition-[border-color,color,background-color] duration-300 hover:border-accent/55 hover:bg-accent/[0.05] hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="group inline-flex h-11 items-center justify-center gap-1.5 border border-white/15 bg-white/[0.02] px-3 text-[0.8rem] font-medium tracking-[0.015em] text-fg whitespace-nowrap backdrop-blur-sm transition-[border-color,color,background-color] duration-300 hover:border-accent/55 hover:bg-accent/[0.05] hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:h-12 sm:gap-2 sm:px-6 sm:text-sm sm:tracking-[0.02em]"
               >
                 <span>{HERO_CONTENT.secondaryCta.label}</span>
                 <ArrowUpRight
                   aria-hidden="true"
-                  className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  className="h-3.5 w-3.5 shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 sm:h-4 sm:w-4"
                 />
               </motion.a>
             </div>
@@ -258,7 +267,7 @@ export function HeroSection({
             <div
               data-hero-reveal
               data-hero-socials
-              className="mt-9 flex items-center gap-5 sm:mt-11"
+              className="mt-5 flex items-center gap-4 sm:mt-11 sm:gap-5"
             >
               <span aria-hidden="true" className="h-px w-8 bg-accent/35" />
               <div className="flex items-center gap-4">
@@ -295,7 +304,7 @@ export function HeroSection({
           </div>
 
           {/* Right column: transparent anchor slot & controls for persistent 3D Canvas */}
-          <div className="relative flex flex-col items-center justify-center lg:col-span-5">
+          <div className="relative flex flex-col items-center justify-center lg:col-span-6 xl:col-span-5">
             <div
               ref={particleAnchorRef}
               data-hero-particle-anchor
@@ -305,7 +314,7 @@ export function HeroSection({
                   onDisperseBurst()
                 }
               }}
-              className={`h-[300px] w-full max-w-[360px] sm:h-[380px] sm:max-w-[440px] lg:h-[min(490px,60vh)] lg:max-w-none xl:h-[min(550px,62vh)] ${
+              className={`h-[240px] w-full max-w-[340px] sm:h-[360px] sm:max-w-[440px] lg:h-[min(490px,62vh)] lg:max-w-none xl:h-[min(550px,62vh)] ${
                 reducedMotion ? '' : 'cursor-pointer'
               }`}
             />

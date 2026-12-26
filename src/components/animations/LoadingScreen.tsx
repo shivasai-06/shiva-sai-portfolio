@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { gsap, useGSAP } from '../../lib/gsap.ts'
 import { useReducedMotion } from '../../hooks/useReducedMotion.ts'
+import { LetterFragmentStage } from './LetterFragmentStage.tsx'
 
 export interface LoadingScreenProps {
   /** Session storage key used to play the intro once per browser session. */
@@ -217,21 +218,104 @@ export function LoadingScreen({
           { attr: { x: 160 }, opacity: 0.9, duration: 0.78, ease: 'power2.inOut' },
           0.72,
         )
-        // Hold briefly, then transition smoothly out into the portfolio (~2.25s total).
+        // Hold briefly, then transition Stage 1 cleanly into Stage 2 (letter-fragment reveal).
         .to(
           '[data-intro-stage]',
-          { opacity: 0, scale: 1.035, y: -8, duration: 0.42, ease: 'power2.in' },
-          1.76,
+          { opacity: 0, scale: 1.035, y: -10, duration: 0.38, ease: 'power2.in' },
+          1.74,
+        )
+        // ---- STAGE 2: Cinematic SHIVA SAI geometric letter-fragment assembly ----
+        .fromTo(
+          '[data-reveal-stage]',
+          { opacity: 0 },
+          { opacity: 1, duration: 0.28, ease: 'power2.out' },
+          1.96,
+        )
+        .fromTo(
+          '[data-reveal-glow]',
+          { opacity: 0, scale: 0.72 },
+          { opacity: 1, scale: 1, duration: 0.95, ease: 'power2.out' },
+          1.98,
+        )
+        .fromTo(
+          '[data-reveal-rule-top], [data-reveal-rule-bottom]',
+          { scaleX: 0, opacity: 0 },
+          { scaleX: 1, opacity: 1, duration: 0.75, ease: 'expo.out' },
+          2.02,
+        )
+
+      // Animate every geometric letter fragment from dispersed rotated state into lockup
+      const fragElements = gsap.utils.toArray<SVGGElement>('[data-reveal-frag]')
+      fragElements.forEach((el) => {
+        const fromX = Number(el.dataset.fromX || 0)
+        const fromY = Number(el.dataset.fromY || 0)
+        const fromRot = Number(el.dataset.fromRot || 0)
+        const fromScale = Number(el.dataset.fromScale || 1)
+        const delay = Number(el.dataset.delay || 0)
+        const origin = `${el.dataset.originX || 460} ${el.dataset.originY || 95}`
+
+        tl.fromTo(
+          el,
+          {
+            opacity: 0,
+            x: fromX,
+            y: fromY,
+            rotation: fromRot,
+            scale: fromScale,
+            svgOrigin: origin,
+          },
+          {
+            opacity: 1,
+            x: 0,
+            y: 0,
+            rotation: 0,
+            scale: 1,
+            svgOrigin: origin,
+            duration: 0.88,
+            ease: 'expo.out',
+          },
+          2.02 + delay,
+        )
+      })
+
+      tl.fromTo(
+        '[data-reveal-solid]',
+        { opacity: 0 },
+        { opacity: 1, duration: 0.24, ease: 'power1.out' },
+        3.02,
+      )
+        .to(
+          '[data-reveal-frag]',
+          { opacity: 0, duration: 0.2, ease: 'power1.out' },
+          3.12,
+        )
+        .fromTo(
+          '[data-reveal-sheen]',
+          { attr: { x: -260 }, opacity: 0 },
+          { attr: { x: 1020 }, opacity: 0.92, duration: 0.72, ease: 'power2.inOut' },
+          3.06,
+        )
+        .fromTo(
+          '[data-reveal-subtitle]',
+          { opacity: 0, y: 8 },
+          { opacity: 1, y: 0, duration: 0.48, ease: 'power2.out' },
+          3.1,
+        )
+        // Smooth final fade straight into the existing Hybrid Future homepage (~4.35s total)
+        .to(
+          '[data-reveal-stage]',
+          { opacity: 0, scale: 1.02, duration: 0.44, ease: 'power2.in' },
+          3.84,
         )
         .to(
           '[data-intro-skip]',
-          { opacity: 0, duration: 0.25, ease: 'power1.in' },
-          1.78,
+          { opacity: 0, duration: 0.22, ease: 'power1.in' },
+          3.86,
         )
         .to(
           containerRef.current,
           { opacity: 0, duration: 0.46, ease: 'power2.inOut' },
-          1.82,
+          3.9,
         )
 
       // Subtle drifting emerald micro-particles.
@@ -594,6 +678,9 @@ export function LoadingScreen({
           <span className="absolute -right-1.5 h-1.5 w-px bg-accent/35" />
         </div>
       </div>
+
+      {/* Phase 1 Stage 2 — Cinematic SHIVA SAI letter-fragment assembly */}
+      <LetterFragmentStage reducedMotion={reducedMotion} />
 
       {/* Visible Skip intro control */}
       <button

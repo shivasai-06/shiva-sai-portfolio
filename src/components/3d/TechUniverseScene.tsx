@@ -102,8 +102,8 @@ export function TechUniverseScene({
       colors.push(c1.r, c1.g, c1.b, c2.r, c2.g, c2.b)
     }
 
-    // Primary circular meridian ring behind SHIVA SAI
-    const radius = 2.15
+    // Primary circular meridian ring behind SHIVA SAI (compact on narrow portrait screens)
+    const radius = isMobile ? 1.88 : 2.15
     const segs = 128
     for (let i = 0; i < segs; i += 1) {
       const a0 = (i / segs) * Math.PI * 2
@@ -146,7 +146,7 @@ export function TechUniverseScene({
     }
 
     // Sweeping wide equatorial horizon line
-    const hLen = isMobile ? 2.6 : 3.6
+    const hLen = isMobile ? 2.05 : 3.6
     pushSeg(-hLen, -0.96, -1.05, hLen, -0.96, -1.05, white, emerald)
 
     // Subtle secondary tilted meridian arc
@@ -154,7 +154,7 @@ export function TechUniverseScene({
     for (let i = 0; i < arcSegs; i += 1) {
       const t0 = -0.35 * Math.PI + (i / arcSegs) * 0.7 * Math.PI
       const t1 = -0.35 * Math.PI + ((i + 1) / arcSegs) * 0.7 * Math.PI
-      const r2 = 2.48
+      const r2 = isMobile ? 2.12 : 2.48
       pushSeg(
         Math.cos(t0) * r2,
         Math.sin(t0) * r2 * 0.42 - 0.15,

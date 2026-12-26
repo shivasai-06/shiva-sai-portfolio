@@ -285,6 +285,9 @@ export function UniverseCorridor({ isMobile, reducedMotion }: UniverseCorridorPr
 
     if (floorMatRef.current) {
       ;(floorMatRef.current.uniforms.uTime as THREE.IUniform<number>).value = t
+      ;(floorMatRef.current.uniforms.uOpacityScale as THREE.IUniform<number>).value = isMobile
+        ? 0.54
+        : 0.78
       ;(floorMatRef.current.uniforms.uChapterColor as THREE.IUniform<THREE.Color>).value.copy(
         activeColorRef.current,
       )
@@ -314,7 +317,7 @@ export function UniverseCorridor({ isMobile, reducedMotion }: UniverseCorridorPr
   return (
     <group>
       {/* Sculpted GLSL topographic contour floor */}
-      <mesh geometry={terrainGeo} position={[0, -2.15, -28]}>
+      <mesh geometry={terrainGeo} position={[0, isMobile ? -2.52 : -2.15, -28]}>
         <shaderMaterial
           ref={floorMatRef}
           vertexShader={TERRAIN_VERTEX}

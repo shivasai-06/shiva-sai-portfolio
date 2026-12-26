@@ -52,6 +52,7 @@ const PARTICLE_VERTEX_SHADER = /* glsl */ `
   uniform float uDisperse;
   uniform float uReveal;
   uniform float uPixelRatio;
+  uniform float uMobileBoost;
   uniform vec2 uPointer;
   uniform float uPointerActive;
 
@@ -99,9 +100,9 @@ const PARTICLE_VERTEX_SHADER = /* glsl */ `
     float depthScale = 1.0 / max(-mvPosition.z, 0.8);
     float sizePulse = 0.9 + 0.1 * sin(uTime * 1.25 + aPhase * 1.7);
     gl_PointSize = clamp(
-      aSize * uPixelRatio * depthScale * (sizePulse + pointerInfluence * 0.5),
-      1.3,
-      18.0
+      aSize * uPixelRatio * uMobileBoost * depthScale * (sizePulse + pointerInfluence * 0.5),
+      1.5,
+      20.0
     );
 
     // Soft sweeping light-wave shimmer across the formation
@@ -112,7 +113,7 @@ const PARTICLE_VERTEX_SHADER = /* glsl */ `
     vGlow = pointerInfluence;
     float depthFade = smoothstep(-9.5, -2.6, mvPosition.z);
     vAlpha = clamp(
-      (0.58 + 0.36 * sizePulse + pointerInfluence * 0.34 + vShimmer * 0.16) * depthFade * uReveal,
+      (0.6 + 0.36 * sizePulse + pointerInfluence * 0.34 + vShimmer * 0.16) * depthFade * uReveal * (uMobileBoost > 1.01 ? 1.18 : 1.0),
       0.0,
       1.0
     );
@@ -237,6 +238,7 @@ export function HeroParticleField({
       uDisperse: { value: 1.18 },
       uReveal: { value: 0.42 },
       uPixelRatio: { value: 1 },
+      uMobileBoost: { value: 1 },
       uPointer: { value: new THREE.Vector2(0, 0) },
       uPointerActive: { value: 0 },
       uColorDeep: { value: new THREE.Color('#0e6b22') },
@@ -505,11 +507,17 @@ export function HeroParticleField({
       anchorY = ndcY * (visibleH / 2)
       const anchorWorldW = (anchor.width / size.width) * visibleW
       const anchorWorldH = (anchor.height / size.height) * visibleH
-      anchorScale = THREE.MathUtils.clamp(
-        Math.min(anchorWorldW / 3.9, anchorWorldH / 2.6),
-        0.48,
-        1.05,
-      )
+      anchorScale = isMobile
+        ? THREE.MathUtils.clamp(
+            Math.min((visibleW * 0.9) / 3.72, anchorWorldH / 2.15),
+            0.52,
+            0.96,
+          )
+        : THREE.MathUtils.clamp(
+            Math.min(anchorWorldW / 3.85, anchorWorldH / 2.55),
+            0.58,
+            1.05,
+          )
     }
 
     if (chapterRootRef.current) {
@@ -549,13 +557,17 @@ export function HeroParticleField({
     if (mat) {
       ;(mat.uniforms.uTime as THREE.IUniform<number>).value = t
       ;(mat.uniforms.uMorph as THREE.IUniform<number>).value = anim.morph
+      const scrollDisperse = isMobile
+        ? Math.min(Math.max(scroll - 0.06, 0) * 1.4, 0.45)
+        : Math.min(scroll * 1.4, 0.45)
       ;(mat.uniforms.uDisperse as THREE.IUniform<number>).value =
-        anim.disperse + Math.min(scroll * 1.4, 0.45)
+        anim.disperse + scrollDisperse
       ;(mat.uniforms.uReveal as THREE.IUniform<number>).value = anim.reveal
       ;(mat.uniforms.uPixelRatio as THREE.IUniform<number>).value = Math.min(
         gl.getPixelRatio(),
         2,
       )
+      ;(mat.uniforms.uMobileBoost as THREE.IUniform<number>).value = isMobile ? 1.32 : 1.0
       ;(mat.uniforms.uPointer as THREE.IUniform<THREE.Vector2>).value.copy(
         pointerLocalRef.current,
       )
