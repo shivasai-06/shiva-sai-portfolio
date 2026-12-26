@@ -81,7 +81,7 @@ const TERRAIN_FRAGMENT = /* glsl */ `
     float ridgeBoost = smoothstep(-0.35, 1.55, vElevation);
     float nearFade = smoothstep(0.5, 4.2, vDepth);
     float farFade = smoothstep(66.0, 14.0, vDepth);
-    float sideFade = smoothstep(15.2, 4.6, abs(vWorldXZ.x));
+    float sideFade = smoothstep(24.0, 6.2, abs(vWorldXZ.x));
 
     float lineAlpha = (contour * 0.92 + grid * 0.34) * (0.58 + 0.62 * ridgeBoost);
     float alpha = lineAlpha * nearFade * farFade * sideFade * uOpacityScale;
@@ -155,7 +155,7 @@ export function UniverseCorridor({ isMobile, reducedMotion }: UniverseCorridorPr
   const terrainGeo = useMemo(() => {
     const segX = isMobile ? 60 : 112
     const segZ = isMobile ? 84 : 156
-    const geo = new THREE.PlaneGeometry(30, 82, segX, segZ)
+    const geo = new THREE.PlaneGeometry(48, 82, segX, segZ)
     geo.rotateX(-Math.PI / 2)
     return geo
   }, [isMobile])

@@ -1,10 +1,12 @@
-import { useCallback, useRef, useState, useSyncExternalStore, type RefObject } from 'react'
+import { useCallback, useRef, useState, useSyncExternalStore, type MouseEvent, type RefObject } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ExternalLink, Lock } from 'lucide-react'
+import { ArrowRight, ExternalLink, Lock } from 'lucide-react'
 import { ProjectArtwork } from '../components/ProjectArtwork.tsx'
 import { GitHubIcon } from '../components/SocialIcons.tsx'
+import { isPublicCaseStudySlug } from '../data/caseStudies.ts'
 import { useReducedMotion } from '../hooks/useReducedMotion.ts'
 import { useScrollAnimation } from '../hooks/useScrollAnimation.ts'
+import { buildCaseStudyPath, navigateToPath } from '../lib/features/routing.ts'
 import { gsap } from '../lib/gsap.ts'
 import { FRAMER_EASE } from '../lib/motion.ts'
 import type { SceneState } from '../lib/sceneState.ts'
@@ -62,7 +64,7 @@ const PROJECT_IDENTITY: Readonly<Record<ProjectId, ProjectIdentityMeta>> = {
   },
 }
 
-const DESKTOP_QUERY = '(min-width: 768px)'
+const DESKTOP_QUERY = '(min-width: 1024px)'
 
 function subscribeDesktop(listener: () => void): () => void {
   if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
@@ -170,6 +172,17 @@ export function ProjectsSection({ sceneStateRef }: ProjectsSectionProps) {
       behavior: 'smooth',
     })
   }, [])
+
+  const handleOpenCaseStudy = useCallback(
+    (event: MouseEvent<HTMLAnchorElement>, path: string) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
+        return
+      }
+      event.preventDefault()
+      navigateToPath(path)
+    },
+    [],
+  )
 
   const activeProject = PROJECTS_CONTENT.items[activeIndex] ?? PROJECTS_CONTENT.items[0]!
   const activeMeta = PROJECT_IDENTITY[activeProject.id]
@@ -335,6 +348,27 @@ export function ProjectsSection({ sceneStateRef }: ProjectsSectionProps) {
                             <GitHubIcon className="h-3.5 w-3.5" />
                             <span>GitHub</span>
                           </a>
+
+                          {isPublicCaseStudySlug(activeProject.id) && (
+                            <a
+                              href={buildCaseStudyPath(activeProject.id)}
+                              onClick={(event) =>
+                                handleOpenCaseStudy(
+                                  event,
+                                  buildCaseStudyPath(activeProject.id),
+                                )
+                              }
+                              aria-label={`Read ${activeProject.name} case study`}
+                              style={{ color: activeMeta.accent }}
+                              className="hf-focus-ring group inline-flex h-11 items-center gap-1.5 rounded-[2px] px-2 font-mono text-[0.7rem] font-medium tracking-[0.14em] uppercase transition-opacity hover:opacity-85"
+                            >
+                              <span>Case Study</span>
+                              <ArrowRight
+                                aria-hidden="true"
+                                className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
+                              />
+                            </a>
+                          )}
                         </>
                       ) : (
                         <div className="flex flex-wrap items-center gap-5 border-t border-white/15 pt-4">
@@ -509,6 +543,20 @@ export function ProjectsSection({ sceneStateRef }: ProjectsSectionProps) {
                           <GitHubIcon className="h-3.5 w-3.5" />
                           <span>GitHub</span>
                         </a>
+                        {isPublicCaseStudySlug(project.id) && (
+                          <a
+                            href={buildCaseStudyPath(project.id)}
+                            onClick={(event) =>
+                              handleOpenCaseStudy(event, buildCaseStudyPath(project.id))
+                            }
+                            aria-label={`Read ${project.name} case study`}
+                            style={{ color: meta.accent }}
+                            className="hf-focus-ring inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-[2px] border border-white/[0.12] px-4 font-mono text-[0.7rem] font-medium tracking-[0.14em] uppercase sm:w-auto sm:border-transparent sm:px-2"
+                          >
+                            <span>Case Study</span>
+                            <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
+                          </a>
+                        )}
                       </div>
                     ) : (
                       <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] pt-4">

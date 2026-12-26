@@ -16,7 +16,12 @@ import {
 } from '../data/profile.ts'
 import { SKILLS_CONTENT } from '../data/skills.ts'
 import {
+  PUBLIC_CASE_STUDIES,
+  isPublicCaseStudySlug,
+} from '../data/caseStudies.ts'
+import {
   PORTFOLIO_ROUTES,
+  buildCaseStudyPath,
   navigateToPath,
 } from '../lib/features/routing.ts'
 import type {
@@ -98,8 +103,31 @@ function buildCommands(): readonly TerminalCommand[] {
     },
     {
       name: 'projects',
-      description: 'Display all four portfolio projects',
-      run: () => {
+      description: 'Display projects (optional: projects <slug>)',
+      run: (args, context) => {
+        if (args.length > 0) {
+          const slug = args[0]!.toLowerCase()
+          if (slug === 'project-arise' || slug === 'arise') {
+            return [
+              makeLine(
+                'system',
+                'Project Arise is IN DEVELOPMENT (Private Repository). No public case study or source code is available.',
+              ),
+            ]
+          }
+          if (isPublicCaseStudySlug(slug)) {
+            const path = buildCaseStudyPath(slug)
+            context.navigateToRoute(path)
+            return [makeLine('system', `Opening case study ${path}...`)]
+          }
+          return [
+            makeLine(
+              'error',
+              `Unknown project slug "${args[0]}". Try: ${PUBLIC_CASE_STUDIES.map((s) => s.slug).join(', ')}`,
+            ),
+          ]
+        }
+
         const formatted = PROJECTS_CONTENT.items.map((project) => {
           const status = project.isPrivate
             ? 'IN DEVELOPMENT · Private Repository'
@@ -116,6 +144,9 @@ function buildCommands(): readonly TerminalCommand[] {
           }
           if (!project.isPrivate && project.repoUrl) {
             lines.push(`   Repo:  ${project.repoUrl}`)
+          }
+          if (!project.isPrivate && isPublicCaseStudySlug(project.id)) {
+            lines.push(`   Study: ${buildCaseStudyPath(project.id)}`)
           }
           return lines.join('\n')
         })
@@ -246,7 +277,11 @@ function buildCommands(): readonly TerminalCommand[] {
       run: () => [
         makeLine(
           'output',
-          'about/   skills/   projects/   education/   contact/\n/achievements   /hackathons',
+          [
+            'about/   skills/   projects/   education/   contact/',
+            '/achievements   /hackathons',
+            PUBLIC_CASE_STUDIES.map((s) => buildCaseStudyPath(s.slug as 'cybershadow' | 'eventpilot-ai' | 'dsseduai')).join('   '),
+          ].join('\n'),
         ),
       ],
     },
@@ -435,7 +470,10 @@ export function DeveloperTerminal() {
       className="relative w-full scroll-mt-20 overflow-x-clip bg-transparent py-20 sm:py-24 lg:py-28"
     >
       <div aria-hidden="true" className="hf-hairline absolute inset-x-0 top-0" />
-      <div aria-hidden="true" className="hf-scrim-center absolute inset-0" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_78%_70%_at_50%_48%,rgba(3,5,8,0.74)_0%,rgba(3,5,8,0.44)_66%,transparent_100%)]"
+      />
 
       <div className="layout-container relative z-10">
         {/* Section Header */}
@@ -459,20 +497,20 @@ export function DeveloperTerminal() {
         {/* Architectural terminal shell */}
         <div className="overflow-hidden rounded-[2px] border border-white/[0.12] bg-[#040708]/92 shadow-[0_24px_64px_-28px_rgba(0,0,0,0.8)]">
           {/* Header chrome */}
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.09] bg-[#060a0d] px-4 py-3 sm:px-5">
-            <div className="flex items-center gap-2.5 font-mono text-[0.6875rem] tracking-[0.16em] text-fg-secondary uppercase">
-              <TerminalIcon aria-hidden="true" className="h-3.5 w-3.5 text-accent" />
-              <span>shiva@portfolio</span>
-              <span aria-hidden="true" className="text-white/25">/</span>
-              <span className="text-[#00D9FF]">shell</span>
-              <span className="hf-status-dot ml-1" aria-hidden="true" />
+          <div className="flex flex-nowrap items-center justify-between gap-2.5 border-b border-white/[0.09] bg-[#060a0d] px-3.5 py-3 sm:gap-3 sm:px-5">
+            <div className="flex min-w-0 items-center gap-2 font-mono text-[0.65rem] tracking-[0.12em] text-fg-secondary uppercase sm:gap-2.5 sm:text-[0.6875rem] sm:tracking-[0.16em]">
+              <TerminalIcon aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-accent" />
+              <span className="truncate">shiva@portfolio</span>
+              <span aria-hidden="true" className="hidden text-white/25 sm:inline">/</span>
+              <span className="hidden text-[#00D9FF] sm:inline">shell</span>
+              <span className="hf-status-dot ml-0.5 sm:ml-1" aria-hidden="true" />
             </div>
 
             <button
               type="button"
               onClick={handleClearClick}
               aria-label="Clear terminal output"
-              className="hf-focus-ring inline-flex cursor-pointer items-center gap-1.5 rounded-[2px] border border-white/[0.12] px-2.5 py-1 font-mono text-[0.625rem] tracking-[0.16em] text-fg-muted uppercase transition-colors hover:border-accent/50 hover:text-accent"
+              className="hf-focus-ring inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-[2px] border border-white/[0.12] px-2.5 py-1 font-mono text-[0.625rem] tracking-[0.14em] text-fg-muted uppercase transition-colors hover:border-accent/50 hover:text-accent sm:tracking-[0.16em]"
             >
               <RotateCcw aria-hidden="true" className="h-3 w-3" />
               <span>Clear</span>

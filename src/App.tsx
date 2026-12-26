@@ -16,11 +16,14 @@ import { ContactSection } from './sections/ContactSection.tsx'
 import { ClosingQuoteSection } from './sections/ClosingQuoteSection.tsx'
 import { AchievementsPage } from './pages/AchievementsPage.tsx'
 import { HackathonsPage } from './pages/HackathonsPage.tsx'
+import { ProjectCaseStudyPage } from './pages/ProjectCaseStudyPage.tsx'
+import { isPublicCaseStudySlug } from './data/caseStudies.ts'
 import { useReducedMotion } from './hooks/useReducedMotion.ts'
 import {
   PORTFOLIO_ROUTES,
-  ROUTE_TITLES,
+  getRouteTitle,
   navigateToPath,
+  parseCaseStudySlug,
   resolveAppRoute,
   type AppRoute,
 } from './lib/features/routing.ts'
@@ -180,7 +183,7 @@ function App() {
   // Keep browser document title synchronized with active route.
   useEffect(() => {
     if (typeof document !== 'undefined') {
-      document.title = ROUTE_TITLES[route]
+      document.title = getRouteTitle(route)
     }
   }, [route])
 
@@ -210,7 +213,12 @@ function App() {
       sceneStateRef.current.projectsFocus = 0
       sceneStateRef.current.projectsProgress = 0
       sceneStateRef.current.chapterStops = DEFAULT_CHAPTER_STOPS.map((stop) => ({ ...stop }))
-      sceneStateRef.current.progress = route === PORTFOLIO_ROUTES.hackathons ? 0.28 : 0.94
+      sceneStateRef.current.progress =
+        route === PORTFOLIO_ROUTES.hackathons ||
+        route === '/projects/eventpilot-ai' ||
+        route === '/projects/dsseduai'
+          ? 0.28
+          : 0.94
       refreshScrollTrigger()
       return
     }
@@ -328,29 +336,37 @@ function App() {
           }}
         >
           <PageTransition key={route} routeKey={route}>
-            {route === PORTFOLIO_ROUTES.achievements ? (
-              <AchievementsPage />
-            ) : route === PORTFOLIO_ROUTES.hackathons ? (
-              <HackathonsPage />
-            ) : (
-              <>
-                <HeroSection
-                  ready={introComplete}
-                  sceneStateRef={sceneStateRef}
-                  formationIndex={formationIndex}
-                  onSelectFormation={handleSelectFormation}
-                  onDisperseBurst={handleDisperseBurst}
-                />
-                <AboutSection />
-                <SkillsSection />
-                <ProjectsSection sceneStateRef={sceneStateRef} />
-                <EducationSection />
-                <ExploreLinksStrip />
-                <DeveloperTerminal />
-                <ContactSection />
-                <ClosingQuoteSection />
-              </>
-            )}
+            {(() => {
+              const caseStudySlug = parseCaseStudySlug(route)
+              if (caseStudySlug && isPublicCaseStudySlug(caseStudySlug)) {
+                return <ProjectCaseStudyPage slug={caseStudySlug} />
+              }
+              if (route === PORTFOLIO_ROUTES.achievements) {
+                return <AchievementsPage />
+              }
+              if (route === PORTFOLIO_ROUTES.hackathons) {
+                return <HackathonsPage />
+              }
+              return (
+                <>
+                  <HeroSection
+                    ready={introComplete}
+                    sceneStateRef={sceneStateRef}
+                    formationIndex={formationIndex}
+                    onSelectFormation={handleSelectFormation}
+                    onDisperseBurst={handleDisperseBurst}
+                  />
+                  <AboutSection />
+                  <SkillsSection />
+                  <ProjectsSection sceneStateRef={sceneStateRef} />
+                  <EducationSection />
+                  <ExploreLinksStrip />
+                  <DeveloperTerminal />
+                  <ContactSection />
+                  <ClosingQuoteSection />
+                </>
+              )
+            })()}
           </PageTransition>
         </AnimatePresence>
       </main>

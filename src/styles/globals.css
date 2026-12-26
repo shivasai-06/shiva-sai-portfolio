@@ -333,6 +333,18 @@
     margin-inline: auto;
     padding-inline: clamp(1.25rem, 4vw, 4rem);
   }
+
+  @media (min-width: 1920px) {
+    .layout-container {
+      max-width: 105rem;
+    }
+  }
+
+  @media (min-width: 2560px) {
+    .layout-container {
+      max-width: 120rem;
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

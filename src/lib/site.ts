@@ -181,6 +181,7 @@ export const PROJECTS_CONTENT = {
         'Python',
         'FastAPI',
         'Gemini API',
+        'Supabase',
       ],
       liveDemoUrl: 'https://dsseduai.vercel.app/',
       repoUrl: 'https://github.com/shivasai-06/DSSEduAI',

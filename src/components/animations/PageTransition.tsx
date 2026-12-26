@@ -9,10 +9,14 @@ export interface PageTransitionProps {
   children: ReactNode
 }
 
-const ROUTE_SWEEP_COLORS: Readonly<Record<AppRoute, string>> = {
-  '/': '#39FF14',
-  '/achievements': '#39FF14',
-  '/hackathons': '#00D9FF',
+function getRouteSweepColor(route: AppRoute): string {
+  if (route === '/hackathons' || route === '/projects/eventpilot-ai') {
+    return '#00D9FF'
+  }
+  if (route === '/projects/dsseduai') {
+    return '#A855F7'
+  }
+  return '#39FF14'
 }
 
 /**
@@ -23,7 +27,7 @@ const ROUTE_SWEEP_COLORS: Readonly<Record<AppRoute, string>> = {
  */
 export function PageTransition({ routeKey, children }: PageTransitionProps) {
   const reducedMotion = useReducedMotion()
-  const sweepColor = ROUTE_SWEEP_COLORS[routeKey]
+  const sweepColor = getRouteSweepColor(routeKey)
 
   return (
     <motion.div

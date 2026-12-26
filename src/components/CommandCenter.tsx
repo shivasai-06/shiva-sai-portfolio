@@ -13,6 +13,7 @@ import {
   Award,
   CornerDownLeft,
   FileText,
+  FolderOpen,
   Hash,
   Mail,
   MessageCircle,
@@ -21,6 +22,7 @@ import {
   X,
 } from 'lucide-react'
 import { GitHubIcon, LinkedInIcon } from './SocialIcons.tsx'
+import { PUBLIC_CASE_STUDIES, type PublicCaseStudySlug } from '../data/caseStudies.ts'
 import { useReducedMotion } from '../hooks/useReducedMotion.ts'
 import type {
   CommandCategory,
@@ -29,6 +31,7 @@ import type {
 } from '../lib/features/commandPalette.ts'
 import {
   PORTFOLIO_ROUTES,
+  buildCaseStudyPath,
   navigateToPath,
   type AppRoute,
 } from '../lib/features/routing.ts'
@@ -188,9 +191,27 @@ function buildCommandGroups(currentRoute: AppRoute): readonly RichCommandGroup[]
     },
   ]
 
+  const caseStudyItems: RichCommandItem[] = PUBLIC_CASE_STUDIES.map((study) => ({
+    id: `case-study-${study.slug}`,
+    label: `${study.name} Case Study`,
+    description: `${study.identityLabel} — architecture & features`,
+    category: 'projects',
+    icon: FolderOpen,
+    accent: study.accent === 'cyan' ? 'cyan' : 'emerald',
+    keywords: [
+      'case study',
+      'project',
+      'architecture',
+      study.name.toLowerCase(),
+      ...study.technologies.map((tech) => tech.toLowerCase()),
+    ],
+    execute: () => navigateToPath(buildCaseStudyPath(study.slug as PublicCaseStudySlug)),
+  }))
+
   return [
     { id: 'navigation', label: 'Navigation', items: navItems },
     { id: 'pages', label: 'Pages', items: pageItems },
+    { id: 'projects', label: 'Case Studies', items: caseStudyItems },
     { id: 'social', label: 'Quick Links', items: quickLinkItems },
   ]
 }

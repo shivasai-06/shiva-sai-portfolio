@@ -16,10 +16,19 @@ export interface NavbarProps {
   onOpenCommandCenter: () => void
 }
 
-const ROUTE_STATUS_CODES: Readonly<Record<AppRoute, string>> = {
-  '/': 'INDEX',
-  '/achievements': '01 ACH',
-  '/hackathons': '02 HCK',
+function getRouteStatusCode(route: AppRoute): string {
+  if (route === '/achievements') return '01 ACH'
+  if (route === '/hackathons') return '02 HCK'
+  if (route === '/projects/cybershadow') return 'CS 01'
+  if (route === '/projects/eventpilot-ai') return 'CS 02'
+  if (route === '/projects/dsseduai') return 'CS 03'
+  return 'INDEX'
+}
+
+function getRouteAccentColor(route: AppRoute): string {
+  if (route === '/hackathons' || route === '/projects/eventpilot-ai') return '#00D9FF'
+  if (route === '/projects/dsseduai') return '#A855F7'
+  return '#39FF14'
 }
 
 function detectMacPlatform(): boolean {
@@ -174,8 +183,7 @@ export function Navbar({ currentRoute, onOpenCommandCenter }: NavbarProps) {
           ref={progressBarRef}
           style={{
             transform: 'scaleX(0)',
-            backgroundColor:
-              currentRoute === PORTFOLIO_ROUTES.hackathons ? '#00D9FF' : '#39FF14',
+            backgroundColor: getRouteAccentColor(currentRoute),
           }}
           className="block h-full w-full origin-left opacity-70"
         />
@@ -194,11 +202,11 @@ export function Navbar({ currentRoute, onOpenCommandCenter }: NavbarProps) {
           >
             <span
               aria-hidden="true"
-              className={`h-1.5 w-1.5 rounded-full transition-transform duration-300 group-hover:scale-125 ${
-                currentRoute === PORTFOLIO_ROUTES.hackathons
-                  ? 'bg-[#00D9FF] shadow-[0_0_9px_rgba(0,217,255,0.85)]'
-                  : 'bg-accent shadow-[0_0_9px_rgba(57,255,20,0.85)]'
-              }`}
+              style={{
+                backgroundColor: getRouteAccentColor(currentRoute),
+                boxShadow: `0 0 9px ${getRouteAccentColor(currentRoute)}`,
+              }}
+              className="h-1.5 w-1.5 rounded-full transition-transform duration-300 group-hover:scale-125"
             />
             <span>{SITE_CONFIG.wordmark}</span>
           </a>
@@ -211,7 +219,7 @@ export function Navbar({ currentRoute, onOpenCommandCenter }: NavbarProps) {
             aria-hidden="true"
             className="hidden font-mono text-[0.6rem] tracking-[0.2em] text-fg-muted/80 uppercase xl:block"
           >
-            {ROUTE_STATUS_CODES[currentRoute]}
+            {getRouteStatusCode(currentRoute)}
           </span>
         </div>
 

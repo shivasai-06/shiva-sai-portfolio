@@ -55,27 +55,30 @@ interface ClusterAnchor {
 }
 
 // Carefully spaced architectural cluster coordinates inside a 1000 × 600 field
+// tuned so HTML node pills never overlap even at 1280px (xl) viewport width.
 const CLUSTER_ANCHORS: Readonly<Record<SkillCategoryId, ClusterAnchor>> = {
-  languages: { cx: 165, cy: 135, shortLabel: 'Languages', radiusX: 74, radiusY: 50 },
-  frontend: { cx: 495, cy: 165, shortLabel: 'Frontend', radiusX: 145, radiusY: 90 },
-  backend: { cx: 830, cy: 145, shortLabel: 'Backend', radiusX: 78, radiusY: 52 },
-  'ai-ml': { cx: 170, cy: 335, shortLabel: 'AI & ML', radiusX: 68, radiusY: 42 },
-  cybersecurity: { cx: 470, cy: 365, shortLabel: 'Cybersecurity', radiusX: 118, radiusY: 50 },
-  databases: { cx: 810, cy: 345, shortLabel: 'Databases', radiusX: 78, radiusY: 44 },
-  'cloud-serverless': { cx: 215, cy: 505, shortLabel: 'Cloud & Serverless', radiusX: 60, radiusY: 34 },
-  'tools-platforms': { cx: 655, cy: 500, shortLabel: 'Tools & Platforms', radiusX: 155, radiusY: 48 },
+  languages: { cx: 145, cy: 135, shortLabel: 'Languages', radiusX: 98, radiusY: 50 },
+  frontend: { cx: 505, cy: 165, shortLabel: 'Frontend', radiusX: 168, radiusY: 90 },
+  backend: { cx: 855, cy: 145, shortLabel: 'Backend', radiusX: 96, radiusY: 52 },
+  'ai-ml': { cx: 150, cy: 350, shortLabel: 'AI & ML', radiusX: 84, radiusY: 46 },
+  cybersecurity: { cx: 495, cy: 365, shortLabel: 'Cybersecurity', radiusX: 132, radiusY: 52 },
+  databases: { cx: 845, cy: 350, shortLabel: 'Databases', radiusX: 92, radiusY: 48 },
+  'cloud-serverless': { cx: 185, cy: 508, shortLabel: 'Cloud & Serverless', radiusX: 64, radiusY: 34 },
+  'tools-platforms': { cx: 660, cy: 504, shortLabel: 'Tools & Platforms', radiusX: 165, radiusY: 48 },
 }
 
 const SHORT_NAMES: Readonly<Record<string, string>> = {
-  'Vercel Serverless Functions': 'Vercel Functions',
+  'Vercel Serverless Functions': 'Vercel Fn',
   'Supabase (PostgreSQL)': 'Supabase',
   'Neon Serverless PostgreSQL': 'Neon PG',
   'Google Gemini API (@google/genai)': 'Gemini API',
   'Multi-Agent Workflows': 'Multi-Agent',
-  'Attack & Defense Simulation Modeling': 'Attack/Defense Sim',
+  'Attack & Defense Simulation Modeling': 'Attack Sim',
   'Cloudflare Workers': 'CF Workers',
   'React Three Fiber': 'R3F',
   'Framer Motion': 'Framer',
+  'HTML & CSS': 'HTML/CSS',
+  'Lucide React': 'Lucide',
 }
 
 interface ConstellationNode {
@@ -121,15 +124,15 @@ function computeNodePosition(
   }
   if (total === 2) {
     return {
-      x: anchor.cx + (index === 0 ? -anchor.radiusX * 0.62 : anchor.radiusX * 0.62),
-      y: anchor.cy + (index === 0 ? -18 : 20),
+      x: anchor.cx + (index === 0 ? -anchor.radiusX * 0.72 : anchor.radiusX * 0.72),
+      y: anchor.cy + (index === 0 ? -24 : 26),
     }
   }
   if (total === 3) {
     const offsets: readonly [number, number][] = [
-      [-anchor.radiusX * 0.72, -16],
-      [anchor.radiusX * 0.72, -14],
-      [0, anchor.radiusY * 0.72],
+      [-anchor.radiusX * 0.78, -20],
+      [anchor.radiusX * 0.78, -16],
+      [0, anchor.radiusY * 0.8],
     ]
     const [dx, dy] = offsets[index] ?? [0, 0]
     return { x: anchor.cx + dx, y: anchor.cy + dy }
@@ -139,8 +142,8 @@ function computeNodePosition(
     const col = index % 2
     const row = Math.floor(index / 2)
     return {
-      x: anchor.cx + (col === 0 ? -76 : 76),
-      y: anchor.cy + (row === 0 ? -28 : 28),
+      x: anchor.cx + (col === 0 ? -98 : 98),
+      y: anchor.cy + (row === 0 ? -30 : 30),
     }
   }
   if (total === 6) {
@@ -148,7 +151,7 @@ function computeNodePosition(
     const col = index % 3
     const row = Math.floor(index / 3)
     return {
-      x: anchor.cx + (col - 1) * (anchor.radiusX * 0.85),
+      x: anchor.cx + (col - 1) * (anchor.radiusX * 0.84),
       y: anchor.cy + (row === 0 ? -24 : 26) + (col === 1 ? -4 : 4),
     }
   }
@@ -156,8 +159,8 @@ function computeNodePosition(
   const col = index % 3
   const row = Math.floor(index / 3)
   return {
-    x: anchor.cx + (col - 1) * 116 + (row === 1 ? 14 : -6),
-    y: anchor.cy + (row - 1) * 58,
+    x: anchor.cx + (col - 1) * 134 + (row === 1 ? 6 : -4),
+    y: anchor.cy + (row - 1) * 60,
   }
 }
 
@@ -376,9 +379,9 @@ export function TechnologyConstellation() {
       </div>
 
       {/* Main layout: Interactive constellation + Inspector */}
-      <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
-        {/* DESKTOP (lg+): Spatial SVG Constellation + accessible node buttons */}
-        <div className="relative hidden overflow-hidden rounded-[2px] border border-white/[0.1] bg-[#04070a]/72 lg:col-span-8 lg:block">
+      <div className="mt-8 grid grid-cols-1 gap-8 xl:grid-cols-12 xl:items-start">
+        {/* DESKTOP (xl+): Spatial SVG Constellation + accessible node buttons */}
+        <div className="relative hidden overflow-hidden rounded-[2px] border border-white/[0.1] bg-[#04070a]/72 xl:col-span-8 xl:block">
           <div aria-hidden="true" className="hf-grid-overlay absolute inset-0 opacity-45" />
 
           <div className="relative aspect-[1000/600] w-full">
@@ -501,7 +504,7 @@ export function TechnologyConstellation() {
                         : 'rgba(5, 9, 11, 0.9)',
                     opacity: emphasized ? 1 : 0.24,
                   }}
-                  className="hf-focus-ring absolute inline-flex cursor-pointer items-center gap-1.5 rounded-[2px] border px-2 py-1 font-mono text-[0.625rem] whitespace-nowrap text-fg transition-[opacity,border-color,background-color] duration-250 hover:border-white/60"
+                  className="hf-focus-ring absolute inline-flex cursor-pointer items-center gap-1.5 rounded-[2px] border px-2 py-0.5 font-mono text-[0.6rem] whitespace-nowrap text-fg transition-[opacity,border-color,background-color] duration-250 hover:border-white/60 2xl:px-2.5 2xl:py-1 2xl:text-[0.64rem]"
                 >
                   <span
                     aria-hidden="true"
@@ -518,8 +521,8 @@ export function TechnologyConstellation() {
           </div>
         </div>
 
-        {/* MOBILE & TABLET (< lg): Touch-friendly cluster node list */}
-        <div className="space-y-4 lg:hidden">
+        {/* MOBILE, TABLET & COMPACT LAPTOP (< xl): Touch-friendly cluster node list */}
+        <div className="space-y-4 xl:hidden">
           <ul
             aria-label="Selectable technology nodes"
             className="flex flex-wrap gap-2"
@@ -565,7 +568,7 @@ export function TechnologyConstellation() {
         <aside
           aria-live="polite"
           aria-label="Selected technology details"
-          className="rounded-[2px] border border-white/[0.12] bg-[#05090b]/84 p-6 lg:col-span-4 lg:sticky lg:top-28"
+          className="rounded-[2px] border border-white/[0.12] bg-[#05090b]/84 p-6 xl:col-span-4 xl:sticky xl:top-28"
         >
           <AnimatePresence mode="wait">
             {selectedNode ? (

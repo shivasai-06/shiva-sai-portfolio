@@ -30,22 +30,22 @@ const ECLIPSE_FRAGMENT = /* glsl */ `
     vec2 p = vUv - vec2(0.5);
     float r = length(p) * 2.0;
 
-    // Monumental crisp white eclipse ring around an obsidian aperture
-    float innerEdge = smoothstep(0.52, 0.555, r);
-    float outerFalloff = exp(-max(r - 0.555, 0.0) * 5.2);
+    // Monumental crisp white eclipse ring around an obsidian aperture (restrained for text contrast)
+    float innerEdge = smoothstep(0.52, 0.56, r);
+    float outerFalloff = exp(-max(r - 0.56, 0.0) * 5.6);
     float ring = innerEdge * outerFalloff;
 
     // Delicate inner secondary hairline
-    float innerRing = exp(-pow((r - 0.48) * 38.0, 2.0)) * 0.28;
+    float innerRing = exp(-pow((r - 0.48) * 38.0, 2.0)) * 0.2;
 
     // Single crisp vertical emerald signal meridian rising along center axis
-    float verticalSlit = exp(-pow(p.x * 52.0, 2.0)) * smoothstep(0.98, 0.08, abs(p.y * 2.0));
+    float verticalSlit = exp(-pow(p.x * 56.0, 2.0)) * smoothstep(0.98, 0.12, abs(p.y * 2.0));
     float breath = 0.88 + 0.12 * sin(uTime * 0.7);
 
-    vec3 whiteCol = vec3(0.96, 0.97, 1.0) * (ring * 1.05 + innerRing);
-    vec3 emeraldSignal = vec3(0.22, 1.0, 0.08) * verticalSlit * 0.76 * breath;
+    vec3 whiteCol = vec3(0.72, 0.78, 0.82) * (ring * 0.34 + innerRing * 0.55);
+    vec3 emeraldSignal = vec3(0.22, 1.0, 0.08) * verticalSlit * 0.32 * breath;
 
-    float alpha = clamp((ring * 0.9 + innerRing * 0.7 + verticalSlit * 0.68) * uOpacity, 0.0, 1.0);
+    float alpha = clamp((ring * 0.52 + innerRing * 0.45 + verticalSlit * 0.42) * uOpacity, 0.0, 1.0);
     gl_FragColor = vec4(whiteCol + emeraldSignal, alpha);
   }
 `
@@ -137,11 +137,11 @@ export function ChapterEnvironments({
     if (contactFade > 0.005) {
       if (eclipseMatRef.current) {
         ;(eclipseMatRef.current.uniforms.uOpacity as THREE.IUniform<number>).value =
-          contactFade * 0.98
+          contactFade * 0.64
         ;(eclipseMatRef.current.uniforms.uTime as THREE.IUniform<number>).value = t
       }
       if (contactHorizonMatRef.current) {
-        contactHorizonMatRef.current.opacity = 0.42 * contactFade
+        contactHorizonMatRef.current.opacity = 0.28 * contactFade
       }
     }
   })

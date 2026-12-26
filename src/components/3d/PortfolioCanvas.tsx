@@ -73,7 +73,7 @@ function detectMobileViewport(): boolean {
   if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
     return false
   }
-  return window.matchMedia('(max-width: 767px)').matches
+  return window.matchMedia('(max-width: 1023px)').matches
 }
 
 function detectDocumentVisible(): boolean {
@@ -117,7 +117,7 @@ export function PortfolioCanvas({
     if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
       return
     }
-    const mq = window.matchMedia('(max-width: 767px)')
+    const mq = window.matchMedia('(max-width: 1023px)')
     const onChange = (event: MediaQueryListEvent) => {
       setIsMobile(event.matches)
     }

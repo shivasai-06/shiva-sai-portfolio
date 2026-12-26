@@ -263,9 +263,9 @@ export function ProjectsShowcase3D({
       const vis = cs.presence * focus
       csGroupRef.current.visible = vis > 0.01
       if (vis > 0.01) {
-        const s = 0.72 + 0.34 * vis
+        const s = 0.66 + 0.3 * vis
         csGroupRef.current.scale.setScalar(s)
-        csGroupRef.current.position.set(1.85, 0.04 + Math.sin(t * 0.6) * 0.05, 0.8 - (1 - vis) * 2.4)
+        csGroupRef.current.position.set(1.85, 0.14 + Math.sin(t * 0.6) * 0.05, 0.8 - (1 - vis) * 2.4)
         csGroupRef.current.rotation.y = THREE.MathUtils.lerp(
           csGroupRef.current.rotation.y,
           -0.38 + px * 0.24 + (cs.localT - 0.5) * 0.28,

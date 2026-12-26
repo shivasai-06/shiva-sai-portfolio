@@ -44,7 +44,7 @@ export function EducationSection() {
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_50%_50%,rgba(3,5,8,0.48)_0%,rgba(3,5,8,0.18)_66%,transparent_100%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_78%_68%_at_50%_50%,rgba(3,5,8,0.74)_0%,rgba(3,5,8,0.46)_66%,transparent_100%)]"
       />
 
       <div className="layout-container relative z-10">

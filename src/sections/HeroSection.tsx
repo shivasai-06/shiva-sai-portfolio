@@ -305,7 +305,7 @@ export function HeroSection({
                   onDisperseBurst()
                 }
               }}
-              className={`h-[300px] w-full max-w-[360px] sm:h-[380px] sm:max-w-[440px] lg:h-[490px] lg:max-w-none xl:h-[550px] ${
+              className={`h-[300px] w-full max-w-[360px] sm:h-[380px] sm:max-w-[440px] lg:h-[min(490px,60vh)] lg:max-w-none xl:h-[min(550px,62vh)] ${
                 reducedMotion ? '' : 'cursor-pointer'
               }`}
             />

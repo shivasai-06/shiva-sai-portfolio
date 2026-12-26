@@ -26,7 +26,11 @@ export function AchievementsPage() {
 
   return (
     <div className="relative z-10 flex min-h-dvh flex-col pt-24 sm:pt-28">
-      {/* Restrained obsidian architectural grid & emerald atmosphere header wash */}
+      {/* Restrained obsidian architectural grid, dark contrast scrim & emerald header wash */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 bg-[#030504]/58"
+      />
       <div
         aria-hidden="true"
         className="hf-grid-overlay pointer-events-none absolute inset-x-0 top-0 h-[36rem] opacity-65"
@@ -73,7 +77,7 @@ export function AchievementsPage() {
 
       {/* Compact derived vault index bar */}
       <div className="layout-container relative z-10 pt-6">
-        <dl className="grid grid-cols-3 gap-4 border-b border-white/[0.08] pb-6 font-mono sm:max-w-[34rem] sm:gap-8">
+        <dl className="grid grid-cols-2 gap-x-6 gap-y-4 border-b border-white/[0.08] pb-6 font-mono sm:max-w-[34rem] sm:grid-cols-3 sm:gap-8">
           <div>
             <dt className="text-[0.625rem] tracking-[0.18em] text-fg-muted uppercase">
               Highlights

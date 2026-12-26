@@ -144,15 +144,6 @@ export function ContactSection() {
           },
           0.18,
         )
-        .from(
-          '[data-contact-availability]',
-          {
-            opacity: 0,
-            y: 10,
-            duration: 0.5,
-          },
-          0.26,
-        )
 
       gsap.from('[data-contact-card]', {
         opacity: 0,
@@ -334,10 +325,10 @@ export function ContactSection() {
         className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent/25 to-transparent"
       />
 
-      {/* Lightweight centered readability scrim so the Contact eclipse shines cleanly */}
+      {/* Strong radial readability scrim so the subtle eclipse halo never washes out text */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_74%_66%_at_50%_46%,rgba(3,5,4,0.44)_0%,rgba(3,5,4,0.2)_66%,transparent_100%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_72%_at_50%_46%,rgba(3,5,4,0.74)_0%,rgba(3,5,4,0.44)_62%,transparent_100%)]"
       />
       <div
         aria-hidden="true"
@@ -370,21 +361,6 @@ export function ContactSection() {
           >
             {CONTACT_CONTENT.description}
           </p>
-
-          <div
-            data-contact-availability
-            className="mt-6 inline-flex items-center gap-2.5 rounded-full border border-accent/20 bg-accent/[0.045] px-3.5 py-1.5 backdrop-blur-sm"
-          >
-            <span className="relative flex h-2 w-2" aria-hidden="true">
-              {!reducedMotion && (
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
-              )}
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-accent shadow-[0_0_8px_#39FF14]" />
-            </span>
-            <span className="font-mono text-[0.65rem] font-medium tracking-[0.16em] text-fg/90 uppercase sm:text-[0.6875rem] sm:tracking-[0.2em]">
-              {CONTACT_CONTENT.availability}
-            </span>
-          </div>
         </div>
 
         {/* Two-column desktop layout: Contact cards + Web3Forms contact form */}
