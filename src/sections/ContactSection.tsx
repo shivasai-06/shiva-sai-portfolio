@@ -319,14 +319,14 @@ export function ContactSection() {
   }
 
   const inputBaseClass =
-    'w-full rounded-xl border bg-[#050906]/90 px-4 py-3 text-base text-fg placeholder:text-fg-muted/75 transition-[border-color,box-shadow,background-color,opacity] duration-200 focus-visible:border-accent/70 focus-visible:bg-[#060b07] focus-visible:shadow-[0_0_0_3px_rgba(57,255,20,0.12)] focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60 sm:text-[0.95rem]'
+    'w-full rounded-[2px] border bg-[#050906]/90 px-4 py-3 text-base text-fg placeholder:text-fg-muted/75 transition-[border-color,box-shadow,background-color,opacity] duration-200 focus-visible:border-accent/70 focus-visible:bg-[#060b07] focus-visible:shadow-[0_0_0_2px_rgba(57,255,20,0.14)] focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60 sm:text-[0.95rem]'
 
   return (
     <section
       id="contact"
       ref={sectionRef}
       aria-labelledby="contact-heading"
-      className="relative w-full scroll-mt-20 overflow-x-clip bg-bg pt-24 pb-16 sm:pt-28 sm:pb-20 lg:pt-36 lg:pb-24"
+      className="relative w-full scroll-mt-20 overflow-x-clip bg-transparent pt-24 pb-16 sm:pt-28 sm:pb-20 lg:pt-36 lg:pb-24"
     >
       {/* Subtle section transition hairline */}
       <div
@@ -334,10 +334,14 @@ export function ContactSection() {
         className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent/25 to-transparent"
       />
 
-      {/* Restrained emerald ambient backdrop lighting */}
+      {/* Lightweight centered readability scrim so the Contact eclipse shines cleanly */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_42%_at_22%_30%,rgba(57,255,20,0.055),transparent_70%),radial-gradient(ellipse_48%_38%_at_80%_72%,rgba(57,255,20,0.045),transparent_74%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_74%_66%_at_50%_46%,rgba(3,5,4,0.44)_0%,rgba(3,5,4,0.2)_66%,transparent_100%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_42%_at_22%_30%,rgba(57,255,20,0.055),transparent_70%),radial-gradient(ellipse_48%_38%_at_80%_72%,rgba(168,85,247,0.045),transparent_74%)]"
       />
 
       <div className="layout-container relative z-10">
@@ -407,10 +411,10 @@ export function ContactSection() {
                   }
                   whileHover={reducedMotion ? undefined : { y: -3 }}
                   transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-                  className="group relative flex items-center justify-between gap-4 overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.02] p-5 backdrop-blur-md transition-[border-color,background-color,box-shadow] duration-300 hover:border-accent/45 hover:bg-white/[0.035] hover:shadow-[0_16px_40px_-24px_rgba(57,255,20,0.3)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:p-6"
+                  className="group relative flex items-center justify-between gap-4 overflow-hidden rounded-[2px] border border-white/[0.1] bg-[#050907]/64 p-5 transition-[border-color,background-color,box-shadow] duration-300 hover:border-accent/45 hover:bg-[#060d09]/76 hover:shadow-[0_16px_40px_-28px_rgba(57,255,20,0.24)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:p-6"
                 >
                   <div className="flex min-w-0 items-center gap-4">
-                    <div className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-accent/20 bg-accent/[0.06] text-accent transition-[border-color,background-color,transform] duration-300 group-hover:scale-105 group-hover:border-accent/50 group-hover:bg-accent/[0.12]">
+                    <div className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[2px] border border-accent/20 bg-accent/[0.06] text-accent transition-[border-color,background-color,transform] duration-300 group-hover:scale-105 group-hover:border-accent/50 group-hover:bg-accent/[0.12]">
                       <Icon className="h-5 w-5" aria-hidden="true" />
                     </div>
                     <div className="min-w-0">
@@ -439,7 +443,7 @@ export function ContactSection() {
               noValidate
               aria-label="Contact form"
               aria-busy={isSubmitting}
-              className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.02] p-6 backdrop-blur-md sm:p-8 lg:p-9"
+              className="relative overflow-hidden rounded-[2px] border border-white/[0.1] bg-[#050907]/68 p-6 sm:p-8 lg:p-9"
             >
               <div
                 aria-hidden="true"
@@ -607,7 +611,7 @@ export function ContactSection() {
                 <div
                   role="status"
                   aria-live="polite"
-                  className="mt-5 flex items-start gap-3 rounded-xl border border-accent/30 bg-accent/[0.06] px-4 py-3 text-sm text-fg/95"
+                  className="mt-5 flex items-start gap-3 rounded-[2px] border border-accent/30 bg-accent/[0.06] px-4 py-3 text-sm text-fg/95"
                 >
                   <CheckCircle2
                     aria-hidden="true"
@@ -620,7 +624,7 @@ export function ContactSection() {
               {submitStatus.state === 'error' && (
                 <div
                   role="alert"
-                  className="mt-5 flex items-start gap-3 rounded-xl border border-red-400/35 bg-red-500/[0.07] px-4 py-3 text-sm text-red-200"
+                  className="mt-5 flex items-start gap-3 rounded-[2px] border border-red-400/35 bg-red-500/[0.07] px-4 py-3 text-sm text-red-200"
                 >
                   <AlertCircle
                     aria-hidden="true"

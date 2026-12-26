@@ -4,6 +4,11 @@ export interface NavItem {
   readonly id: string
 }
 
+export interface RouteNavItem {
+  readonly label: string
+  readonly href: '/achievements' | '/hackathons'
+}
+
 export const SITE_CONFIG = {
   name: 'Shiva Sai',
   wordmark: 'SHIVA SAI',
@@ -15,14 +20,23 @@ export const SITE_CONFIG = {
   githubUrl: 'https://github.com/shivasai-06',
   whatsapp: '+91 8500624766',
   whatsappHref: 'https://wa.me/918500624766',
+  resumeUrl: '/resume/Shiva-Sai-Resume.pdf',
+  resumeFileName: 'Shiva-Sai-Resume.pdf',
   introStorageKey: 'shiva-sai-portfolio:intro-seen',
 } as const
 
 export const NAV_ITEMS: readonly NavItem[] = [
   { label: 'Home', href: '#home', id: 'home' },
   { label: 'About', href: '#about', id: 'about' },
+  { label: 'Skills', href: '#skills', id: 'skills' },
   { label: 'Projects', href: '#projects', id: 'projects' },
+  { label: 'Education', href: '#education', id: 'education' },
   { label: 'Contact', href: '#contact', id: 'contact' },
+] as const
+
+export const ROUTE_NAV_ITEMS: readonly RouteNavItem[] = [
+  { label: 'Achievements', href: '/achievements' },
+  { label: 'Hackathons', href: '/hackathons' },
 ] as const
 
 export const HERO_CONTENT = {
@@ -43,8 +57,8 @@ export const ABOUT_CONTENT = {
   eyebrow: 'GET TO KNOW ME',
   heading: 'A Little About Me',
   paragraphs: [
-    "I'm Shiva Sai, a B.Tech student with a strong interest in full-stack web development, artificial intelligence, and cybersecurity. I enjoy breaking down ideas through creative problem-solving and turning them into practical digital products.",
-    'Whether building responsive interfaces and backends, exploring AI-powered tools, or studying security fundamentals, I keep learning through hands-on projects and experimentation to create reliable, safer digital experiences.',
+    "I'm Shiva Sai, a B.Tech student and Full-Stack Developer & AI Enthusiast with a strong interest in full-stack web development, artificial intelligence, and cybersecurity. I enjoy breaking down ideas through creative problem-solving and practical development.",
+    'Whether building responsive interfaces and backends, connecting AI-powered tools through meaningful integrations, or studying security fundamentals, I keep learning through hands-on projects and experimentation to create reliable, safer digital experiences.',
   ],
   mindset: [
     {
@@ -98,6 +112,8 @@ export interface ProjectItem {
   readonly id: ProjectId
   readonly index: string
   readonly name: string
+  readonly tagline: string
+  readonly taglineLabel?: string
   readonly description: string
   readonly techStack: readonly string[]
   readonly liveDemoUrl?: string
@@ -116,6 +132,8 @@ export const PROJECTS_CONTENT = {
       id: 'cybershadow',
       index: '01',
       name: 'CyberShadow',
+      tagline:
+        'A cybersecurity platform focused on making digital security smarter and more accessible.',
       description:
         'AI-powered digital twin for safe cyberattack simulation, security analysis, and counterfactual defense testing using fictional identities and a deterministic simulation engine.',
       techStack: [
@@ -134,6 +152,8 @@ export const PROJECTS_CONTENT = {
       id: 'eventpilot-ai',
       index: '02',
       name: 'EventPilot AI',
+      tagline:
+        'An AI-powered event management platform designed to simplify planning and coordination.',
       description:
         'Multi-agent AI event planning web app where three specialized agents collaborate with a revision loop to generate budgets, schedules, checklists, and risk audits.',
       techStack: [
@@ -150,6 +170,8 @@ export const PROJECTS_CONTENT = {
       id: 'dsseduai',
       index: '03',
       name: 'DSSEduAI',
+      tagline:
+        'An AI-driven educational platform built to make learning and academic support smarter.',
       description:
         'AI-powered personalized learning and skill gap platform that assesses student skills, builds tailored learning roadmaps, and features the context-aware EduAI Mentor.',
       techStack: [
@@ -167,6 +189,9 @@ export const PROJECTS_CONTENT = {
       id: 'project-arise',
       index: '04',
       name: 'Project Arise',
+      taglineLabel: 'Vision',
+      tagline:
+        'An ambitious AI agent inspired by JARVIS and Ultron, exploring intelligent assistance, autonomous decision-making and next-generation AI capabilities.',
       description: 'An ongoing project currently under development.',
       techStack: [],
       status: 'IN DEVELOPMENT',
@@ -213,4 +238,10 @@ export const CONTACT_CONTENT = {
       external: true,
     },
   ],
+} as const
+
+export const CLOSING_QUOTE_CONTENT = {
+  quote:
+    "This is only the beginning. I'm constantly exploring new ideas, planning ambitious projects, and finding new ways to combine existing technologies through meaningful integrations to build something more powerful, useful, and innovative. The bigger vision is to create something of my own that makes a difference.",
+  attribution: 'Shiva Sai',
 } as const

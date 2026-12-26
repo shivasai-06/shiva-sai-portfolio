@@ -1,17 +1,25 @@
-import { lazy, Suspense, useRef, type MouseEvent } from 'react'
+import { useEffect, useRef, type MouseEvent, type RefObject } from 'react'
 import { motion } from 'framer-motion'
 import { ArrowDown, ArrowRight, ArrowUpRight, Mail } from 'lucide-react'
 import { GitHubIcon, LinkedInIcon } from '../components/SocialIcons.tsx'
 import { useReducedMotion } from '../hooks/useReducedMotion.ts'
 import { gsap, useGSAP } from '../lib/gsap.ts'
+import { FORMATION_LABELS } from '../lib/particleShapes.ts'
+import type { SceneState } from '../lib/sceneState.ts'
 import { scrollToSection } from '../lib/scroll.ts'
 import { HERO_CONTENT, SITE_CONFIG } from '../lib/site.ts'
-
-const EmeraldSphere = lazy(() => import('../components/3d/EmeraldSphere.tsx'))
 
 export interface HeroSectionProps {
   /** Triggers the hero entrance animation once any intro overlay finishes. */
   ready?: boolean
+  /** Shared mutable scene state ref for aligning the persistent 3D centerpiece. */
+  sceneStateRef: RefObject<SceneState>
+  /** Current particle formation (0=Core, 1=Identity, 2=Helix). */
+  formationIndex: number
+  /** Callback to switch particle formations cleanly. */
+  onSelectFormation: (index: number) => void
+  /** Callback to trigger click-to-disperse & reform burst. */
+  onDisperseBurst: () => void
 }
 
 const HEADLINE_LINES = [
@@ -20,9 +28,52 @@ const HEADLINE_LINES = [
   { text: 'That Matter', accent: true },
 ] as const
 
-export function HeroSection({ ready = true }: HeroSectionProps) {
+export function HeroSection({
+  ready = true,
+  sceneStateRef,
+  formationIndex,
+  onSelectFormation,
+  onDisperseBurst,
+}: HeroSectionProps) {
   const sectionRef = useRef<HTMLElement>(null)
+  const particleAnchorRef = useRef<HTMLDivElement>(null)
   const reducedMotion = useReducedMotion()
+
+  // Measure the right-column anchor slot so the persistent full-viewport
+  // WebGL Canvas frames SHIVA SAI cleanly across desktop, tablet, and mobile.
+  useEffect(() => {
+    const anchorEl = particleAnchorRef.current
+    if (!anchorEl || typeof window === 'undefined') {
+      return
+    }
+
+    const measure = () => {
+      const state = sceneStateRef.current
+      if (!state) return
+      const rect = anchorEl.getBoundingClientRect()
+      state.heroAnchor = {
+        centerX: rect.left + rect.width / 2,
+        centerY: rect.top + window.scrollY + rect.height / 2,
+        width: rect.width,
+        height: rect.height,
+        measured: rect.width > 0 && rect.height > 0,
+      }
+    }
+
+    measure()
+    window.addEventListener('resize', measure, { passive: true })
+
+    let observer: ResizeObserver | null = null
+    if (typeof ResizeObserver !== 'undefined') {
+      observer = new ResizeObserver(measure)
+      observer.observe(anchorEl)
+    }
+
+    return () => {
+      window.removeEventListener('resize', measure)
+      observer?.disconnect()
+    }
+  }, [sceneStateRef])
 
   useGSAP(
     () => {
@@ -39,7 +90,6 @@ export function HeroSection({ ready = true }: HeroSectionProps) {
       if (!ready) {
         gsap.set('[data-hero-reveal]', { opacity: 0, y: 18 })
         gsap.set('[data-hero-line]', { yPercent: 108, opacity: 0 })
-        gsap.set('[data-hero-orb]', { opacity: 0, scale: 0.94 })
         return
       }
 
@@ -78,10 +128,10 @@ export function HeroSection({ ready = true }: HeroSectionProps) {
           0.5,
         )
         .fromTo(
-          '[data-hero-orb]',
-          { opacity: 0, scale: 0.94 },
-          { opacity: 1, scale: 1, duration: 1.05, ease: 'power2.out' },
-          0.08,
+          '[data-hero-controls]',
+          { opacity: 0, y: 10 },
+          { opacity: 1, y: 0, duration: 0.55 },
+          0.58,
         )
         .fromTo(
           '[data-hero-scroll]',
@@ -122,12 +172,12 @@ export function HeroSection({ ready = true }: HeroSectionProps) {
       id="home"
       ref={sectionRef}
       aria-label="Introduction"
-      className="relative flex min-h-dvh w-full flex-col justify-between overflow-x-clip bg-bg pt-24 pb-8 sm:pt-28 sm:pb-10 lg:pt-20"
+      className="relative flex min-h-dvh w-full flex-col justify-between overflow-x-clip bg-transparent pt-24 pb-8 sm:pt-28 sm:pb-10 lg:pt-20"
     >
-      {/* Atmospheric subtle backdrop */}
+      {/* Atmospheric multi-hue cinematic backdrop (deep #030504 base preserved) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_76%_46%,rgba(57,255,20,0.08)_0%,rgba(57,255,20,0.015)_32%,transparent_64%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_74%_44%,rgba(57,255,20,0.07)_0%,transparent_42%),radial-gradient(circle_at_84%_28%,rgba(0,217,255,0.05)_0%,transparent_38%),radial-gradient(circle_at_66%_72%,rgba(168,85,247,0.045)_0%,transparent_40%),radial-gradient(circle_at_90%_72%,rgba(255,138,61,0.025)_0%,transparent_34%)]"
       />
       <div
         aria-hidden="true"
@@ -244,25 +294,66 @@ export function HeroSection({ ready = true }: HeroSectionProps) {
             </div>
           </div>
 
-          {/* Right column: 3D emerald glass sphere */}
-          <div
-            data-hero-reveal
-            data-hero-orb
-            className="relative flex items-center justify-center lg:col-span-5"
-          >
-            <div className="h-[280px] w-full max-w-[320px] sm:h-[380px] sm:max-w-[420px] lg:h-[500px] lg:max-w-none xl:h-[560px]">
-              <Suspense
-                fallback={
-                  <div
-                    aria-hidden="true"
-                    className="flex h-full w-full items-center justify-center"
-                  >
-                    <div className="h-56 w-56 rounded-full border border-accent/25 bg-[radial-gradient(circle_at_35%_30%,rgba(57,255,20,0.16),rgba(6,20,8,0.85)_68%,transparent_100%)] shadow-[0_0_52px_rgba(57,255,20,0.12)] sm:h-72 sm:w-72" />
-                  </div>
+          {/* Right column: transparent anchor slot & controls for persistent 3D Canvas */}
+          <div className="relative flex flex-col items-center justify-center lg:col-span-5">
+            <div
+              ref={particleAnchorRef}
+              data-hero-particle-anchor
+              role="presentation"
+              onClick={() => {
+                if (!reducedMotion) {
+                  onDisperseBurst()
                 }
+              }}
+              className={`h-[300px] w-full max-w-[360px] sm:h-[380px] sm:max-w-[440px] lg:h-[490px] lg:max-w-none xl:h-[550px] ${
+                reducedMotion ? '' : 'cursor-pointer'
+              }`}
+            />
+
+            {/* Subtle accessible formation switcher + click hint */}
+            <div
+              data-hero-reveal
+              data-hero-controls
+              className="relative z-10 -mt-2 flex flex-col items-center gap-2"
+            >
+              <div
+                role="group"
+                aria-label="3D particle formations"
+                className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-bg/75 px-3 py-1.5 backdrop-blur-sm"
               >
-                <EmeraldSphere scrollTargetRef={sectionRef} />
-              </Suspense>
+                {FORMATION_LABELS.map((label, idx) => {
+                  const isActive = formationIndex === idx
+                  return (
+                    <button
+                      key={label}
+                      type="button"
+                      onClick={() => onSelectFormation(idx)}
+                      aria-pressed={isActive}
+                      className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-2 py-0.5 font-mono text-[0.625rem] tracking-[0.14em] uppercase transition-colors focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+                        isActive ? 'text-accent' : 'text-fg-muted hover:text-fg'
+                      }`}
+                    >
+                      <span
+                        aria-hidden="true"
+                        className={`h-1.5 w-1.5 rounded-full transition-all duration-300 ${
+                          isActive
+                            ? 'scale-110 bg-accent shadow-[0_0_8px_#39FF14]'
+                            : 'bg-white/25'
+                        }`}
+                      />
+                      <span>{label}</span>
+                    </button>
+                  )
+                })}
+              </div>
+              {!reducedMotion && (
+                <span
+                  aria-hidden="true"
+                  className="font-mono text-[0.6rem] tracking-[0.18em] text-fg-muted/75 uppercase"
+                >
+                  Click to disperse
+                </span>
+              )}
             </div>
           </div>
         </div>

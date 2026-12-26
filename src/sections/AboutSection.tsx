@@ -3,6 +3,7 @@ import { motion } from 'framer-motion'
 import {
   Cpu,
   Crosshair,
+  Download,
   Globe,
   GraduationCap,
   Layers,
@@ -10,7 +11,7 @@ import {
 } from 'lucide-react'
 import { useReducedMotion } from '../hooks/useReducedMotion.ts'
 import { useScrollAnimation } from '../hooks/useScrollAnimation.ts'
-import { ABOUT_CONTENT } from '../lib/site.ts'
+import { ABOUT_CONTENT, SITE_CONFIG } from '../lib/site.ts'
 
 const MINDSET_ICONS: Record<string, ComponentType<{ className?: string }>> = {
   '01': Layers,
@@ -100,7 +101,7 @@ export function AboutSection() {
       id="about"
       ref={sectionRef}
       aria-labelledby="about-heading"
-      className="relative w-full scroll-mt-20 overflow-x-clip bg-bg py-24 sm:py-28 lg:py-36"
+      className="relative w-full scroll-mt-20 overflow-x-clip bg-transparent py-24 sm:py-28 lg:py-36"
     >
       {/* Subtle section transition hairline */}
       <div
@@ -108,10 +109,14 @@ export function AboutSection() {
         className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent/25 to-transparent"
       />
 
-      {/* Restrained emerald ambient backdrop lighting */}
+      {/* Lightweight centered readability scrim so 3D Cyan architecture shines around edges */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_42%_at_18%_28%,rgba(57,255,20,0.05),transparent_70%),radial-gradient(ellipse_48%_38%_at_84%_78%,rgba(57,255,20,0.045),transparent_72%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_74%_62%_at_50%_46%,rgba(3,5,4,0.38)_0%,rgba(3,5,4,0.16)_62%,transparent_100%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_42%_at_18%_28%,rgba(57,255,20,0.055),transparent_70%),radial-gradient(ellipse_48%_38%_at_84%_78%,rgba(168,85,247,0.05),transparent_72%),radial-gradient(ellipse_42%_34%_at_52%_18%,rgba(0,217,255,0.04),transparent_70%)]"
       />
 
       <div className="layout-container relative z-10">
@@ -166,7 +171,7 @@ export function AboutSection() {
                 data-about-card
                 whileHover={reducedMotion ? undefined : { y: -5 }}
                 transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.02] p-7 backdrop-blur-md transition-[border-color,background-color,box-shadow] duration-300 hover:border-accent/40 hover:bg-white/[0.035] hover:shadow-[0_18px_48px_-24px_rgba(57,255,20,0.28)] sm:p-8"
+                className="group relative flex h-full flex-col justify-between overflow-hidden rounded-[2px] border border-white/[0.1] bg-[#050907]/52 p-7 transition-[border-color,background-color,box-shadow] duration-300 hover:border-accent/45 hover:bg-[#060d09]/66 hover:shadow-[0_18px_48px_-28px_rgba(57,255,20,0.24)] sm:p-8"
               >
                 {/* Card-specific ambient corner glow */}
                 <div
@@ -181,7 +186,7 @@ export function AboutSection() {
                 />
 
                 <div className="relative z-10 flex items-start justify-between">
-                  <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-accent/25 bg-accent/[0.06] text-accent shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] transition-[border-color,background-color,transform] duration-300 group-hover:scale-105 group-hover:border-accent/55 group-hover:bg-accent/[0.12]">
+                  <div className="inline-flex h-11 w-11 items-center justify-center rounded-[2px] border border-accent/25 bg-accent/[0.06] text-accent transition-[border-color,background-color,transform] duration-300 group-hover:scale-105 group-hover:border-accent/55 group-hover:bg-accent/[0.12]">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </div>
 
@@ -212,7 +217,7 @@ export function AboutSection() {
         {/* Personal details strip */}
         <dl
           data-about-details
-          className="mt-10 grid grid-cols-1 overflow-hidden rounded-2xl border border-white/[0.08] bg-surface/60 backdrop-blur-md sm:mt-12 md:grid-cols-3 md:divide-x md:divide-white/[0.08]"
+          className="mt-10 grid grid-cols-1 overflow-hidden rounded-[2px] border border-white/[0.1] bg-[#050907]/56 sm:mt-12 md:grid-cols-3 md:divide-x md:divide-white/[0.08]"
         >
           {ABOUT_CONTENT.details.map((detail) => {
             const Icon = DETAIL_ICONS[detail.id] ?? Crosshair
@@ -223,7 +228,7 @@ export function AboutSection() {
                 data-about-detail
                 className="flex items-start gap-4 border-b border-white/[0.06] px-6 py-6 last:border-b-0 sm:px-7 md:border-b-0"
               >
-                <div className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-accent/20 bg-accent/[0.05] text-accent">
+                <div className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[2px] border border-accent/20 bg-accent/[0.05] text-accent">
                   <Icon className="h-4 w-4" aria-hidden="true" />
                 </div>
                 <div className="min-w-0">
@@ -238,6 +243,22 @@ export function AboutSection() {
             )
           })}
         </dl>
+
+        {/* Subtle single primary resume download action */}
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.08] pt-6">
+          <p className="font-mono text-[0.6875rem] tracking-[0.14em] text-fg-muted uppercase">
+            ATS-friendly 1-page PDF · Updated 2026
+          </p>
+          <a
+            href={SITE_CONFIG.resumeUrl}
+            download={SITE_CONFIG.resumeFileName}
+            aria-label="Download Shiva Sai resume PDF"
+            className="hf-btn-ghost h-10 px-5 text-[0.7rem]"
+          >
+            <Download aria-hidden="true" className="h-3.5 w-3.5" />
+            <span>Download Resume</span>
+          </a>
+        </div>
       </div>
     </section>
   )
