@@ -57,7 +57,7 @@ export const ABOUT_CONTENT = {
   eyebrow: 'GET TO KNOW ME',
   heading: 'A Little About Me',
   paragraphs: [
-    "I'm Shiva Sai, a B.Tech student and Full-Stack Developer & AI Enthusiast with a strong interest in full-stack web development, artificial intelligence, and cybersecurity. I enjoy breaking down ideas through creative problem-solving and practical development.",
+    "I'm Dubbula Shiva Sai (Shiva Sai), a B.Tech student and Full-Stack Developer & AI Enthusiast with a strong interest in full-stack web development, artificial intelligence, and cybersecurity. I enjoy breaking down ideas through creative problem-solving and practical development.",
     'Whether building responsive interfaces and backends, connecting AI-powered tools through meaningful integrations, or studying security fundamentals, I keep learning through hands-on projects and experimentation to create reliable, safer digital experiences.',
   ],
   mindset: [

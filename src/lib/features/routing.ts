@@ -29,9 +29,9 @@ export type AppRoute =
   | CaseStudyPath
 
 export const ROUTE_TITLES: Readonly<Record<string, string>> = {
-  '/': 'Shiva Sai — Full-Stack Developer & AI Enthusiast',
-  '/achievements': 'Achievements & Milestones — Shiva Sai',
-  '/hackathons': 'Hackathons & Competitions — Shiva Sai',
+  '/': 'Dubbula Shiva Sai — Full-Stack Developer & AI Enthusiast',
+  '/achievements': 'Achievements & Milestones — Dubbula Shiva Sai',
+  '/hackathons': 'Hackathons & Competitions — Dubbula Shiva Sai',
 }
 
 export function getRouteTitle(route: AppRoute): string {
@@ -43,7 +43,7 @@ export function getRouteTitle(route: AppRoute): string {
   if (slug) {
     const study = getPublicCaseStudyBySlug(slug)
     if (study) {
-      return `${study.name} — Case Study | Shiva Sai`
+      return `${study.name} — Case Study | Dubbula Shiva Sai`
     }
   }
   return ROUTE_TITLES['/']!

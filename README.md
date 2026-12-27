@@ -1,8 +1,8 @@
-# Shiva Sai — Full-Stack Developer & AI Enthusiast
+# Dubbula Shiva Sai — Full-Stack Developer & AI Enthusiast
 
-Personal developer portfolio designed around the **Hybrid Future** visual direction (*Cinematic Architecture × Sci-Fi Intelligence*) — built with React, TypeScript, Vite, Tailwind CSS, Three.js, React Three Fiber, GSAP, and Framer Motion over a single persistent WebGL universe.
+Personal developer portfolio of **Dubbula Shiva Sai (Shiva Sai)** designed around the **Hybrid Future** visual direction (*Cinematic Architecture × Sci-Fi Intelligence*) — built with React, TypeScript, Vite, Tailwind CSS, Three.js, React Three Fiber, GSAP, and Framer Motion over a single persistent WebGL universe.
 
-> **Live Portfolio:** _Deployment URL pending (ready for Vercel via `vercel.json`)._
+> **Live Portfolio:** [https://shiva-sai-portfolio.vercel.app](https://shiva-sai-portfolio.vercel.app)
 
 ---
 
